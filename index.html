@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Cunoștințe — Riscul Suicidar în Domeniul Veterinar | Psy4Vets</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #1B3A6B;
+    --blue:    #2E5FA3;
+    --blue-lt: #D6E4F7;
+    --orange:  #E67E22;
+    --red:     #C0392B;
+    --green:   #27AE60;
+    --cream:   #F7F4EF;
+    --ink:     #1A1F2E;
+    --muted:   #6B7280;
+    --border:  #DDE4EE;
+    --white:   #FFFFFF;
+    --shadow:  0 4px 24px rgba(27,58,107,.10);
+    --shadow-lg: 0 12px 48px rgba(27,58,107,.16);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: rgba(46,95,163,.25);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(230,126,34,.12);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 32px 56px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .brand-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .brand-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blue-lt);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: #A8BDD4;
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 580px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .meta-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .82rem;
+    color: #A8BDD4;
+  }
+  .meta-chip .icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: rgba(255,255,255,.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  /* warning banner */
+  .warn-banner {
+    background: rgba(230,126,34,.15);
+    border-left: 3px solid var(--orange);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: .85rem;
+    color: #D4936A;
+  }
+  .warn-banner strong { color: var(--orange); }
+
+  /* ─── MAIN LAYOUT ───────────────────────── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* ─── PROGRESS BAR ──────────────────────── */
+  .progress-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .progress-label {
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    white-space: nowrap;
+    min-width: 90px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+    border-radius: 99px;
+    transition: width .5s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+  .progress-count {
+    font-family: 'DM Mono', monospace;
+    font-size: .85rem;
+    color: var(--navy);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ─── SECTION LABEL ─────────────────────── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    margin-top: 48px;
+  }
+  .section-label:first-of-type { margin-top: 0; }
+  .section-bar {
+    width: 4px; height: 24px;
+    border-radius: 2px;
+    background: var(--orange);
+  }
+  .section-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .section-label .q-range {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: .75rem;
+    color: var(--muted);
+    background: var(--blue-lt);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+
+  /* ─── QUESTION CARD ─────────────────────── */
+  .q-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: border-color .2s, box-shadow .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .q-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--border);
+    transition: background .3s;
+  }
+  .q-card.answered::before { background: var(--blue); }
+  .q-card.correct::before  { background: var(--green); }
+  .q-card.wrong::before    { background: var(--red); }
+
+  .q-number {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    color: var(--orange);
+    font-weight: 500;
+    letter-spacing: .08em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-number::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .q-text {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  /* ─── OPTIONS ───────────────────────────── */
+  .options { display: flex; flex-direction: column; gap: 9px; }
+
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .18s;
+    background: var(--cream);
+    user-select: none;
+  }
+  .opt:hover:not(.disabled) {
+    border-color: var(--blue);
+    background: var(--blue-lt);
+    transform: translateX(2px);
+  }
+  .opt.selected {
+    border-color: var(--blue);
+    background: var(--blue-lt);
+  }
+  .opt.correct-ans {
+    border-color: var(--green);
+    background: #EAFAF1;
+  }
+  .opt.wrong-ans {
+    border-color: var(--red);
+    background: #FDEDEC;
+  }
+  .opt.disabled { cursor: default; }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all .18s;
+    margin-top: 1px;
+  }
+  .opt.selected .opt-letter {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+  }
+  .opt.correct-ans .opt-letter {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+  .opt.wrong-ans .opt-letter {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+
+  .opt-text {
+    font-size: .93rem;
+    line-height: 1.5;
+    color: var(--ink);
+    flex: 1;
+  }
+  .opt-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+    margin-top: 2px;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .opt.correct-ans .opt-icon,
+  .opt.wrong-ans .opt-icon { opacity: 1; }
+
+  /* ─── EXPLANATION BOX ───────────────────── */
+  .explanation {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #EEF4FF;
+    border-left: 3px solid var(--blue);
+    font-size: .88rem;
+    color: var(--navy);
+    line-height: 1.6;
+    display: none;
+    animation: fadeIn .3s ease;
+  }
+  .explanation.visible { display: block; }
+  .explanation strong { color: var(--blue); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── BUTTONS ───────────────────────────── */
+  .btn-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 48px 0 0;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(27,58,107,.25);
+  }
+  .btn-primary:hover {
+    background: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(27,58,107,.3);
+  }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover {
+    border-color: var(--blue);
+    background: var(--blue-lt);
+  }
+  .btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  /* ─── RESULTS PANEL ─────────────────────── */
+  #results {
+    display: none;
+    animation: fadeIn .5s ease;
+  }
+  #results.visible { display: block; }
+
+  .results-hero {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 40px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .results-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(46,95,163,.3);
+  }
+
+  .score-ring {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .score-svg { transform: rotate(-90deg); }
+  .score-track { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 8; }
+  .score-arc {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1);
+  }
+  .score-text {
+    position: absolute;
+    text-align: center;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .score-denom {
+    font-size: .78rem;
+    color: #A8BDD4;
+    margin-top: 2px;
+  }
+
+  .results-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .results-sub {
+    color: #A8BDD4;
+    font-size: .95rem;
+    line-height: 1.5;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 560px) { .results-grid { grid-template-columns: 1fr; } }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-card .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-card .stat-lbl {
+    font-size: .8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .stat-card.c-correct .stat-val { color: var(--green); }
+  .stat-card.c-wrong .stat-val   { color: var(--red); }
+  .stat-card.c-pct .stat-val     { color: var(--navy); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 99px;
+    font-weight: 600;
+    font-size: .9rem;
+    margin-bottom: 28px;
+  }
+  .badge.gold   { background: #FEF9E7; color: #B7950B; border: 1.5px solid #F4D03F; }
+  .badge.silver { background: #F4F6F7; color: #5D6D7E; border: 1.5px solid #BDC3C7; }
+  .badge.bronze { background: #FEF5EC; color: #935116; border: 1.5px solid #E59866; }
+  .badge.basic  { background: #FDEDEC; color: var(--red); border: 1.5px solid #F1948A; }
+
+  .crisis-box {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--white);
+  }
+  .crisis-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(230,126,34,.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .crisis-text { flex: 1; }
+  .crisis-text strong { display: block; color: var(--orange); font-size: .9rem; margin-bottom: 4px; }
+  .crisis-text span { font-size: .82rem; color: #A8BDD4; line-height: 1.5; }
+  .crisis-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--white);
+    white-space: nowrap;
+  }
+
+  /* ─── REVIEW MODE ───────────────────────── */
+  .review-note {
+    background: var(--blue-lt);
+    border: 1px solid #B3CDE8;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: .88rem;
+    color: var(--navy);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ─── TIMER ─────────────────────────────── */
+  .timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: .8rem;
+    color: var(--muted);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 4px 12px;
+    margin-left: auto;
+  }
+  .timer-badge.urgent { color: var(--red); border-color: var(--red); }
+
+  /* ─── RESPONSIVE ────────────────────────── */
+  @media (max-width: 600px) {
+    .main { padding: 32px 16px 60px; }
+    .hero-inner { padding: 44px 20px 40px; }
+    .q-card { padding: 20px 18px 18px; }
+    .results-hero { padding: 32px 20px; }
+    .results-grid { grid-template-columns: repeat(3, 1fr); }
+    .btn-wrap { flex-direction: column; align-items: stretch; }
+    .btn { justify-content: center; }
+  }
+
+  /* ─── ANIMATIONS ────────────────────────── */
+  .q-card {
+    animation: slideUp .35s ease both;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .q-card:nth-child(2) { animation-delay: .04s; }
+  .q-card:nth-child(3) { animation-delay: .08s; }
+  .q-card:nth-child(4) { animation-delay: .12s; }
+  .q-card:nth-child(5) { animation-delay: .16s; }
+
+  /* ─── FOOTER ────────────────────────────── */
+  .site-footer {
+    text-align: center;
+    padding: 24px 32px;
+    font-size: .78rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .site-footer a { color: var(--blue); text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span class="brand-name">Psy4Vets</span>
+    </div>
+    <h1>Test de Verificare a<br><em>Cunoștințelor</em></h1>
+    <p class="hero-sub">Riscul Suicidar în Domeniul Veterinar — Epidemiologie, factori de risc, semne de alarmă, evaluare și prevenție.</p>
+    <div class="hero-meta">
+      <div class="meta-chip"><div class="icon">📋</div>20 întrebări</div>
+      <div class="meta-chip"><div class="icon">🎯</div>5 categorii tematice</div>
+      <div class="meta-chip"><div class="icon">⏱</div>~12 minute</div>
+      <div class="meta-chip"><div class="icon">🔄</div>Feedback imediat</div>
+    </div>
+  </div>
+  <div class="warn-banner">
+    <span>🟠</span>
+    <span>Linie de criză suicidală: <strong>0800 801 200</strong> (gratuit, 24/7) &nbsp;|&nbsp; Urgențe: <strong>112</strong></span>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main" id="quiz-section">
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <span class="progress-label">Progres</span>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+    <span class="progress-count" id="progCount">0 / 20</span>
+    <span class="timer-badge" id="timerBadge">⏱ 00:00</span>
+  </div>
+
+  <!-- ═══ SECȚIUNEA 1 ═══ -->
+  <div class="section-label">
+    <div class="section-bar"></div>
+    <h2>Secțiunea I — Date Epidemiologice</h2>
+    <span class="q-range">Î. 1–4</span>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" id="q1">
+    <div class="q-number">Întrebarea 01</div>
+    <div class="q-text">Comparativ cu populația generală, medicii veterinari prezintă un risc de suicid de aproximativ:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q1','a')"><div class="opt-letter">A</div><div class="opt-text">Egal cu populația generală</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q1','b')"><div class="opt-letter">B</div><div class="opt-text">De 2–4 ori mai mare</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q1','c')"><div class="opt-letter">C</div><div class="opt-text">De 10 ori mai mare</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q1','d')"><div class="opt-letter">D</div><div class="opt-text">De 1,5 ori mai mare</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q1">
+      <strong>Corect: B.</strong> Bartram &amp; Baldwin (2010) raportează un risc de 4× față de populația generală; Tomasi et al. (2019) raportează 1,6× la bărbați și 2,4× la femei, plasând veterinarii în intervalul de 2–4 ori mai mare față de populație.
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="q2">
+    <div class="q-number">Întrebarea 02</div>
+    <div class="q-text">Ce procent din medicii veterinari din studiul CVMA (2012, n=769) au raportat că au gândit serios la suicid?</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q2','a')"><div class="opt-letter">A</div><div class="opt-text">5%</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q2','b')"><div class="opt-letter">B</div><div class="opt-text">9%</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q2','c')"><div class="opt-letter">C</div><div class="opt-text">19%</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q2','d')"><div class="opt-letter">D</div><div class="opt-text">35%</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q2">
+      <strong>Corect: C.</strong> 19% au gândit serios la suicid, iar 9% au și încercat suicidul (Kogan et al., 2014). Aceasta este una dintre cele mai citate cifre în literatura despre sănătatea mentală a veterinarilor.
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="q3">
+    <div class="q-number">Întrebarea 03</div>
+    <div class="q-text">Conform Tomasi et al. (2019), tehnicienilor veterinari <strong>bărbați</strong> le corespunde un risc de suicid de:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q3','a')"><div class="opt-letter">A</div><div class="opt-text">De 2× față de populația generală</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q3','b')"><div class="opt-letter">B</div><div class="opt-text">De 5× față de populația generală</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q3','c')"><div class="opt-letter">C</div><div class="opt-text">De 10× față de medicii veterinari</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q3','d')"><div class="opt-letter">D</div><div class="opt-text">Egal cu medicii veterinari</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q3">
+      <strong>Corect: B.</strong> Tomasi et al. (2019) raportează un risc de 5× mai mare la tehnicienii veterinari bărbați și 2,3× la femei față de populația generală, ceea ce îi plasează mai vulnerabili decât medicii veterinari propriu-ziși în acest studiu.
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="q4">
+    <div class="q-number">Întrebarea 04</div>
+    <div class="q-text">Studiul lui Peixoto (2025) din Portugalia a arătat că burnout-ul sever la veterinari este corelat semnificativ cu:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q4','a')"><div class="opt-letter">A</div><div class="opt-text">Tulburările de personalitate</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q4','b')"><div class="opt-letter">B</div><div class="opt-text">Ideația suicidară</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q4','c')"><div class="opt-letter">C</div><div class="opt-text">Dificultățile financiare</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q4','d')"><div class="opt-letter">D</div><div class="opt-text">Conflictele cu clienții</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q4">
+      <strong>Corect: B.</strong> Peixoto (2025) a descoperit că 32% din veterinarii portughezi prezentau simptome severe de burnout, corelate semnificativ cu ideația suicidară — confirmând că burnout-ul netratat este un factor de risc major.
+    </div>
+  </div>
+
+  <!-- ═══ SECȚIUNEA 2 ═══ -->
+  <div class="section-label">
+    <div class="section-bar"></div>
+    <h2>Secțiunea II — Factori de Risc</h2>
+    <span class="q-range">Î. 5–8</span>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="q5">
+    <div class="q-number">Întrebarea 05</div>
+    <div class="q-text">Ce procent din medicii veterinari care au murit prin suicid în SUA au folosit pentobarbital, conform Witte et al. (2019)?</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q5','a')"><div class="opt-letter">A</div><div class="opt-text">10%</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q5','b')"><div class="opt-letter">B</div><div class="opt-text">25%</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q5','c')"><div class="opt-letter">C</div><div class="opt-text">50%</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q5','d')"><div class="opt-letter">D</div><div class="opt-text">72%</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q5">
+      <strong>Corect: B.</strong> 25% din decesele veterinarilor prin suicid în SUA au implicat pentobarbital, iar 72% din aceste decese prin pentobarbital au avut loc <em>acasă</em> (Witte et al., 2019). Aceasta subliniază importanța means restriction.
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="q6">
+    <div class="q-number">Întrebarea 06</div>
+    <div class="q-text">„Paradoxul griji-ucidere" în contextul veterinar se referă la:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q6','a')"><div class="opt-letter">A</div><div class="opt-text">Conflictul dintre dragostea față de animale și profesia de medic</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q6','b')"><div class="opt-letter">B</div><div class="opt-text">Efectele psihologice negative ale efectuării eutanasiei în ciuda angajamentului de a salva vieți</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q6','c')"><div class="opt-letter">C</div><div class="opt-text">Tendința de a prioriza pacienții animale față de propria sănătate</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q6','d')"><div class="opt-letter">D</div><div class="opt-text">Dificultatea de a comunica vești proaste clienților</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q6">
+      <strong>Corect: B.</strong> Paradoxul griji-ucidere descrie tensiunea psihologică apărută din contradicția dintre jurământul de a vindeca și actul de a provoca moartea prin eutanasie — sursă importantă de distres moral acumulat.
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" id="q7">
+    <div class="q-number">Întrebarea 07</div>
+    <div class="q-text">Cultura stoicismului veterinar este considerată un factor de risc sistemic deoarece:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q7','a')"><div class="opt-letter">A</div><div class="opt-text">Reduce competența clinică a veterinarilor</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q7','b')"><div class="opt-letter">B</div><div class="opt-text">Descurajează căutarea ajutorului și normalizează epuizarea</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q7','c')"><div class="opt-letter">C</div><div class="opt-text">Crește agresivitatea față de clienți</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q7','d')"><div class="opt-letter">D</div><div class="opt-text">Scade performanța economică a cabinetelor</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q7">
+      <strong>Corect: B.</strong> Expectativa implicită că „veterinarii nu se plâng" și stigma față de sănătatea mentală creează o barieră majoră în calea căutării ajutorului. Normalizarea epuizării — „toți suntem obosiți" — împiedică recunoașterea timpurie a riscului.
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" id="q8">
+    <div class="q-number">Întrebarea 08</div>
+    <div class="q-text">Când decesele prin pentobarbital sunt excluse din analiză, riscul de suicid al veterinarilor față de populația generală:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q8','a')"><div class="opt-letter">A</div><div class="opt-text">Rămâne la fel de ridicat</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q8','b')"><div class="opt-letter">B</div><div class="opt-text">Nu mai diferă semnificativ</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q8','c')"><div class="opt-letter">C</div><div class="opt-text">Scade la jumătate, dar rămâne ridicat</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q8','d')"><div class="opt-letter">D</div><div class="opt-text">Crește și mai mult</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q8">
+      <strong>Corect: B.</strong> Conform studiului CDC (Tomasi et al., 2019), excluderea deceselor prin pentobarbital elimină diferența semnificativă față de populația generală — demonstrând că <em>accesul la mijloace letale</em> este un factor determinant critic.
+    </div>
+  </div>
+
+  <!-- ═══ SECȚIUNEA 3 ═══ -->
+  <div class="section-label">
+    <div class="section-bar"></div>
+    <h2>Secțiunea III — Modele Teoretice</h2>
+    <span class="q-range">Î. 9–12</span>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" id="q9">
+    <div class="q-number">Întrebarea 09</div>
+    <div class="q-text">Conform Teoriei Interpersonale a Suicidului (Van Orden et al., 2010), dorința de a muri apare din convergența dintre:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q9','a')"><div class="opt-letter">A</div><div class="opt-text">Impulsivitate și acces la mijloace letale</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q9','b')"><div class="opt-letter">B</div><div class="opt-text">Apartenența frustrantă și povara percepută</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q9','c')"><div class="opt-letter">C</div><div class="opt-text">Deficit de serotonină și stres cronic</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q9','d')"><div class="opt-letter">D</div><div class="opt-text">Depresie majoră și evenimente traumatice</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q9">
+      <strong>Corect: B.</strong> ITS propune că ideația suicidară apare din <em>thwarted belongingness</em> (sentiment de nenaparteneță) + <em>perceived burdensomeness</em> (credința că ești o povară). Al treilea element — capacitatea dobândită — transformă dorința în comportament.
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" id="q10">
+    <div class="q-number">Întrebarea 10</div>
+    <div class="q-text">„Capacitatea dobândită pentru suicid" în Teoria Interpersonală se referă la:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q10','a')"><div class="opt-letter">A</div><div class="opt-text">Cunoașterea metodelor de suicid</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q10','b')"><div class="opt-letter">B</div><div class="opt-text">Reducerea fricii de moarte și toleranța crescută la durere prin expunere repetată</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q10','c')"><div class="opt-letter">C</div><div class="opt-text">Accesul la substanțe letale</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q10','d')"><div class="opt-letter">D</div><div class="opt-text">Capacitatea de a ascunde ideația față de familie</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q10">
+      <strong>Corect: B.</strong> Expunerea repetată la eutanasie și deces reduce frica de moarte și crește toleranța la durere — ingredientul care, conform ITS, transformă dorința de a muri în comportament suicidar concret.
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" id="q11">
+    <div class="q-number">Întrebarea 11</div>
+    <div class="q-text">Cel mai puternic predictor individual al suicidului, identificat de Beck (1974), este:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q11','a')"><div class="opt-letter">A</div><div class="opt-text">Depresia majoră</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q11','b')"><div class="opt-letter">B</div><div class="opt-text">Impulsivitatea</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q11','c')"><div class="opt-letter">C</div><div class="opt-text">Deznădejdea (hopelessness)</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q11','d')"><div class="opt-letter">D</div><div class="opt-text">Abuzul de substanțe</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q11">
+      <strong>Corect: C.</strong> Beck (1974) a demonstrat că deznădejdea — credința că viitorul nu poate fi mai bun — este cel mai predictiv factor individual. Beck Hopelessness Scale rămâne un instrument clinic validat pe larg.
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" id="q12">
+    <div class="q-number">Întrebarea 12</div>
+    <div class="q-text">Modelul „Cry of Pain" (Williams, 1997) descrie suicidul ca:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q12','a')"><div class="opt-letter">A</div><div class="opt-text">Un act impulsiv fără premeditare</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q12','b')"><div class="opt-letter">B</div><div class="opt-text">O reacție la situații de înfrângere percepute ca ireparabile și fără ieșire</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q12','c')"><div class="opt-letter">C</div><div class="opt-text">Consecința directă a bolii mintale netratate</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q12','d')"><div class="opt-letter">D</div><div class="opt-text">Un comportament social moștenit genetic</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q12">
+      <strong>Corect: B.</strong> Modelul Strigătului de Durere descrie suicidul ca răspuns la situații de înfrângere severă percepute ca iremediabile și fără posibilitate de evadare — „trapped" + „defeated" + „no escape".
+    </div>
+  </div>
+
+  <!-- ═══ SECȚIUNEA 4 ═══ -->
+  <div class="section-label">
+    <div class="section-bar"></div>
+    <h2>Secțiunea IV — Semne de Alarmă &amp; QPR</h2>
+    <span class="q-range">Î. 13–16</span>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" id="q13">
+    <div class="q-number">Întrebarea 13</div>
+    <div class="q-text">Care dintre următoarele afirmații despre conversația directă despre suicid este <strong>ADEVĂRATĂ</strong>?</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q13','a')"><div class="opt-letter">A</div><div class="opt-text">A vorbi despre suicid crește riscul suicidar</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q13','b')"><div class="opt-letter">B</div><div class="opt-text">Este mai bine să eviți subiectul dacă suspectezi ceva</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q13','c')"><div class="opt-letter">C</div><div class="opt-text">A întreba direct despre suicid NU crește riscul și poate aduce ușurare</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q13','d')"><div class="opt-letter">D</div><div class="opt-text">Doar psihiatrii pot aborda acest subiect în siguranță</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q13">
+      <strong>Corect: C.</strong> Studiile demonstrează că întrebarea directă și empatică nu crește riscul — dimpotrivă, poate aduce ușurare și deschide comunicarea. Acesta este fundamentul modelului QPR: Question — Persuade — Refer.
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" id="q14">
+    <div class="q-number">Întrebarea 14</div>
+    <div class="q-text">Care dintre urmtoarele este un <strong>semnal de alarmă specific contextului veterinar</strong>?</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q14','a')"><div class="opt-letter">A</div><div class="opt-text">Preferința pentru consultații de dimineață</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q14','b')"><div class="opt-letter">B</div><div class="opt-text">Modificarea bruscă a modului de gestionare a substanțelor controlate (acces neobișnuit la pentobarbital)</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q14','c')"><div class="opt-letter">C</div><div class="opt-text">Schimbarea specialității clinice</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q14','d')"><div class="opt-letter">D</div><div class="opt-text">Dorința de a lucra mai puțin cu clienții</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q14">
+      <strong>Corect: B.</strong> Accesul neobișnuit la substanțe eutanasice este un semnal critic specific profesiei veterinare. Alte semnale specifice includ distribuirea medicamentelor („nu vor mai fi necesare") și comentariile despre „eliberarea" animalelor.
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" id="q15">
+    <div class="q-number">Întrebarea 15</div>
+    <div class="q-text">Ce înseamnă litera „R" din modelul QPR?</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q15','a')"><div class="opt-letter">A</div><div class="opt-text">Recunoaștere (Recognize)</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q15','b')"><div class="opt-letter">B</div><div class="opt-text">Raportare (Report)</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q15','c')"><div class="opt-letter">C</div><div class="opt-text">Trimitere (Refer)</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q15','d')"><div class="opt-letter">D</div><div class="opt-text">Reducere (Reduce)</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q15">
+      <strong>Corect: C.</strong> QPR = <strong>Q</strong>uestion (Întreabă) · <strong>P</strong>ersuade (Persuadează) · <strong>R</strong>efer (Trimite). Pasul „Refer" înseamnă a ajuta persoana să contacteze un specialist, a oferi resurse concrete și a urmări că legătura a fost stabilită.
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" id="q16">
+    <div class="q-number">Întrebarea 16</div>
+    <div class="q-text">Care dintre urmtoarele NU este un semnal verbal de alarmă suicidară?</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q16','a')"><div class="opt-letter">A</div><div class="opt-text">„Nu mai are rost"</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q16','b')"><div class="opt-letter">B</div><div class="opt-text">„Toată lumea ar fi mai bine fără mine"</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q16','c')"><div class="opt-letter">C</div><div class="opt-text">„Mă gândesc să îmi iau o vacanță mai lungă"</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q16','d')"><div class="opt-letter">D</div><div class="opt-text">„Îmi doresc să nu mă fi trezit"</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q16">
+      <strong>Corect: C.</strong> Gândul la o vacanță exprimă nevoie de odihnă, nu ideație suicidară. Celelalte trei sunt semnale verbale clasice — exprimând deznădejde, povară percepută și ideație pasivă.
+    </div>
+  </div>
+
+  <!-- ═══ SECȚIUNEA 5 ═══ -->
+  <div class="section-label">
+    <div class="section-bar"></div>
+    <h2>Secțiunea V — Evaluare &amp; Prevenție</h2>
+    <span class="q-range">Î. 17–20</span>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" id="q17">
+    <div class="q-number">Întrebarea 17</div>
+    <div class="q-text">Care este principala metodă recomandată de prevenție a suicidului cu cel mai mare suport empiric în contextul veterinar?</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q17','a')"><div class="opt-letter">A</div><div class="opt-text">Contractele de non-suicid</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q17','b')"><div class="opt-letter">B</div><div class="opt-text">Reducerea accesului la mijloace letale (means restriction)</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q17','c')"><div class="opt-letter">C</div><div class="opt-text">Transferul în altă specialitate</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q17','d')"><div class="opt-letter">D</div><div class="opt-text">Medicarea preventivă cu antidepresive</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q17">
+      <strong>Corect: B.</strong> Means restriction — limitarea accesului la pentobarbital și alte substanțe letale prin seifuri cu cheie dublă și protocoale stricte — are cel mai solid suport empiric ca strategie de prevenție. Contractele de non-suicid nu au suport empiric solid.
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" id="q18">
+    <div class="q-number">Întrebarea 18</div>
+    <div class="q-text">Planul de Siguranță Stanley &amp; Brown (2012) este un instrument colaborativ care diferă de contractul de non-suicid prin faptul că:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q18','a')"><div class="opt-letter">A</div><div class="opt-text">Este mai scurt și mai ușor de completat</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q18','b')"><div class="opt-letter">B</div><div class="opt-text">Are suport empiric solid și include strategii concrete de coping, resurse și means restriction</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q18','c')"><div class="opt-letter">C</div><div class="opt-text">Este obligatoriu prin lege pentru toți veterinarii</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q18','d')"><div class="opt-letter">D</div><div class="opt-text">Poate fi completat de persoană fără ajutorul unui specialist</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q18">
+      <strong>Corect: B.</strong> Planul Stanley &amp; Brown are 6 pași validați: semne de alarmă personale, strategii de coping, contacte suportive, resurse de criză, reducerea accesului la mijloace și motivele de a trăi. Spre deosebire de contractul de non-suicid, are suport empiric solid.
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" id="q19">
+    <div class="q-number">Întrebarea 19</div>
+    <div class="q-text">C-SSRS (Columbia Suicide Severity Rating Scale) evaluează în principal:</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q19','a')"><div class="opt-letter">A</div><div class="opt-text">Nivelul de depresie și anxietate</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q19','b')"><div class="opt-letter">B</div><div class="opt-text">Intensitatea gândurilor suicidare, prezența planului, a mijloacelor și istoricul tentativelor</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q19','c')"><div class="opt-letter">C</div><div class="opt-text">Nivelul de burnout profesional</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q19','d')"><div class="opt-letter">D</div><div class="opt-text">Factorii de risc ocupaționali</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q19">
+      <strong>Corect: B.</strong> C-SSRS (Posner et al., 2011) este instrumentul standardizat de referință internațional. Evaluează intensitatea ideației, prezența planului și a mijloacelor, intentia și istoricul tentativelor. Există o versiune „Screener" pentru uz non-clinic.
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" id="q20">
+    <div class="q-number">Întrebarea 20</div>
+    <div class="q-text">Ce reprezintă „postvention" în strategia de prevenție terțiară?</div>
+    <div class="options">
+      <div class="opt" onclick="select(this,'q20','a')"><div class="opt-letter">A</div><div class="opt-text">Screening-ul anterior suicidului pentru identificarea persoanelor vulnerabile</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q20','b')"><div class="opt-letter">B</div><div class="opt-text">Intervențiile realizate după un suicid sau tentativă, pentru a sprijini echipa și a reduce contagiunea suicidară</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q20','c')"><div class="opt-letter">C</div><div class="opt-text">Tratamentul farmacologic post-criză</div><div class="opt-icon"></div></div>
+      <div class="opt" onclick="select(this,'q20','d')"><div class="opt-letter">D</div><div class="opt-text">Formarea de bază înainte de angajare</div><div class="opt-icon"></div></div>
+    </div>
+    <div class="explanation" id="exp-q20">
+      <strong>Corect: B.</strong> Postvention cuprinde intervențiile după un suicid sau tentativă: debriefing psihologic (nu în primele 24–72h), informare corectă a echipei (evitând romantizarea), acces rapid la sprijin și monitorizarea colegilor vulnerabili pentru a preveni efectul Werther (contagiunea suicidară).
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="btn-wrap" id="actionWrap">
+    <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">
+      <span>✓</span> Verifică răspunsurile
+    </button>
+    <button class="btn btn-secondary" id="resetBtn" onclick="resetQuiz()" style="display:none">
+      <span>↺</span> Reia testul
+    </button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="results-hero">
+      <div class="score-ring">
+        <svg class="score-svg" width="110" height="110" viewBox="0 0 110 110">
+          <circle class="score-track" cx="55" cy="55" r="45"/>
+          <circle class="score-arc" id="scoreArc" cx="55" cy="55" r="45"/>
+        </svg>
+        <div class="score-text">
+          <div class="score-num" id="scoreNum">0</div>
+          <div class="score-denom">din 20</div>
+        </div>
+      </div>
+      <div class="results-title" id="resultsTitle">Rezultat</div>
+      <p class="results-sub" id="resultsSub"></p>
+    </div>
+
+    <div style="text-align:center; margin-bottom:20px;">
+      <span class="badge" id="resultsBadge"></span>
+    </div>
+
+    <div class="results-grid">
+      <div class="stat-card c-correct">
+        <div class="stat-val" id="statCorrect">0</div>
+        <div class="stat-lbl">Corecte</div>
+      </div>
+      <div class="stat-card c-wrong">
+        <div class="stat-val" id="statWrong">0</div>
+        <div class="stat-lbl">Greșite</div>
+      </div>
+      <div class="stat-card c-pct">
+        <div class="stat-val" id="statPct">0%</div>
+        <div class="stat-lbl">Scor final</div>
+      </div>
+    </div>
+
+    <div class="crisis-box" style="margin-bottom:28px;">
+      <div class="crisis-icon">🆘</div>
+      <div class="crisis-text">
+        <strong>Resurse de urgență disponibile 24/7</strong>
+        <span>Dacă dumneavoastră sau un coleg vă confruntați cu o criză de sănătate mentală, apelați imediat:</span>
+      </div>
+      <div class="crisis-num">0800 801 200<br><span style="font-size:.75rem;color:#A8BDD4">gratuit · 24/7</span></div>
+    </div>
+
+    <div class="review-note">
+      ℹ️ <span>Revizuiți răspunsurile greșite mai jos — explicațiile sunt vizibile lângă fiecare întrebare.</span>
+    </div>
+
+    <div class="btn-wrap">
+      <button class="btn btn-primary" onclick="resetQuiz()"><span>↺</span> Reia testul</button>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <strong>Psy4Vets</strong> — <a href="https://www.psy4vets.com" target="_blank">www.psy4vets.com</a> &nbsp;|&nbsp; Modulul 6: Riscul Suicidar în Domeniul Veterinar &nbsp;|&nbsp; Ana Văduva &amp; Echipa Psy4Vets
+</footer>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────
+const ANSWERS = {
+  q1:'b', q2:'c', q3:'b', q4:'b',
+  q5:'b', q6:'b', q7:'b', q8:'b',
+  q9:'b', q10:'b', q11:'c', q12:'b',
+  q13:'c', q14:'b', q15:'c', q16:'c',
+  q17:'b', q18:'b', q19:'b', q20:'b'
+};
+const TOTAL = 20;
+
+let userAnswers = {};
+let submitted = false;
+let timerInterval;
+let seconds = 0;
+
+// ─── TIMER ─────────────────────────────────────────────────────
+function startTimer() {
+  timerInterval = setInterval(() => {
+    seconds++;
+    const m = String(Math.floor(seconds/60)).padStart(2,'0');
+    const s = String(seconds%60).padStart(2,'0');
+    const badge = document.getElementById('timerBadge');
+    badge.textContent = `⏱ ${m}:${s}`;
+    if (seconds > 900) badge.classList.add('urgent');
+  }, 1000);
+}
+
+// ─── SELECT ─────────────────────────────────────────────────────
+function select(el, qid, val) {
+  if (submitted) return;
+  userAnswers[qid] = val;
+
+  // clear siblings
+  const opts = el.closest('.options').querySelectorAll('.opt');
+  opts.forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+
+  // mark card answered
+  document.getElementById(qid).classList.add('answered');
+
+  updateProgress();
+}
+
+// ─── PROGRESS ───────────────────────────────────────────────────
+function updateProgress() {
+  const done = Object.keys(userAnswers).length;
+  const pct = (done / TOTAL) * 100;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progCount').textContent = `${done} / ${TOTAL}`;
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = done < TOTAL;
+}
+
+// ─── SUBMIT ─────────────────────────────────────────────────────
+function submitQuiz() {
+  if (Object.keys(userAnswers).length < TOTAL) return;
+
+  submitted = true;
+  clearInterval(timerInterval);
+
+  let correct = 0;
+
+  Object.keys(ANSWERS).forEach(qid => {
+    const card = document.getElementById(qid);
+    const opts = card.querySelectorAll('.opt');
+    const userVal = userAnswers[qid];
+    const correctVal = ANSWERS[qid];
+    const isCorrect = userVal === correctVal;
+
+    if (isCorrect) correct++;
+
+    opts.forEach((opt, i) => {
+      const letter = ['a','b','c','d'][i];
+      opt.classList.add('disabled');
+
+      if (letter === correctVal) {
+        opt.classList.add('correct-ans');
+        opt.querySelector('.opt-icon').textContent = '✓';
+      }
+      if (letter === userVal && !isCorrect) {
+        opt.classList.add('wrong-ans');
+        opt.querySelector('.opt-icon').textContent = '✗';
+      }
+    });
+
+    card.classList.remove('answered');
+    card.classList.add(isCorrect ? 'correct' : 'wrong');
+    document.getElementById('exp-' + qid).classList.add('visible');
+  });
+
+  showResults(correct);
+}
+
+// ─── RESULTS ────────────────────────────────────────────────────
+function showResults(correct) {
+  const wrong = TOTAL - correct;
+  const pct = Math.round((correct / TOTAL) * 100);
+
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statPct').textContent = pct + '%';
+  document.getElementById('scoreNum').textContent = correct;
+
+  // arc animation
+  const circumference = 283;
+  const offset = circumference - (correct / TOTAL) * circumference;
+  setTimeout(() => {
+    document.getElementById('scoreArc').style.strokeDashoffset = offset;
+  }, 200);
+
+  // badge & message
+  let badge, title, sub;
+  if (pct === 100) {
+    badge = '<span class="badge gold">🏆 Expert — Scor Perfect</span>';
+    title = 'Excelent!';
+    sub = 'Ați demonstrat o înțelegere profundă și completă a riscului suicidar în domeniul veterinar.';
+  } else if (pct >= 80) {
+    badge = '<span class="badge gold">⭐ Foarte Bine — Cunoștințe Solide</span>';
+    title = 'Foarte bine!';
+    sub = 'Aveți o bază solidă. Revedeți întrebările greșite pentru a consolida cunoștințele.';
+  } else if (pct >= 60) {
+    badge = '<span class="badge silver">📚 Bine — Mai Exersați</span>';
+    title = 'Bine!';
+    sub = 'Aveți cunoștințe de bază, dar este recomandat să reanalizați capitolele relevante din material.';
+  } else if (pct >= 40) {
+    badge = '<span class="badge bronze">📖 Suficient — Revizuire Necesară</span>';
+    title = 'Continuați să învățați';
+    sub = 'Vă recomandăm să recititi materialul Modulului înainte de a relua testul.';
+  } else {
+    badge = '<span class="badge basic">❗ Recitire Completă Necesară</span>';
+    title = 'Mai este de muncă';
+    sub = 'Vă recomandăm să parcurgeți integral materialul Modulului 6 și să reveniți la test.';
+  }
+
+  document.getElementById('resultsBadge').outerHTML = badge;
+  document.getElementById('resultsTitle').textContent = title;
+  document.getElementById('resultsSub').textContent = sub;
+
+  document.getElementById('submitBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-flex';
+  document.getElementById('results').classList.add('visible');
+
+  // scroll to results
+  setTimeout(() => {
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 300);
+}
+
+// ─── RESET ──────────────────────────────────────────────────────
+function resetQuiz() {
+  userAnswers = {};
+  submitted = false;
+  seconds = 0;
+
+  document.querySelectorAll('.q-card').forEach(card => {
+    card.classList.remove('answered','correct','wrong');
+  });
+  document.querySelectorAll('.opt').forEach(opt => {
+    opt.classList.remove('selected','correct-ans','wrong-ans','disabled');
+    opt.querySelector('.opt-icon').textContent = '';
+    opt.querySelector('.opt-icon').style.opacity = '0';
+  });
+  document.querySelectorAll('.explanation').forEach(e => e.classList.remove('visible'));
+
+  document.getElementById('progFill').style.width = '0%';
+  document.getElementById('progCount').textContent = '0 / 20';
+  document.getElementById('timerBadge').textContent = '⏱ 00:00';
+  document.getElementById('timerBadge').classList.remove('urgent');
+  document.getElementById('scoreArc').style.strokeDashoffset = '283';
+  document.getElementById('results').classList.remove('visible');
+  document.getElementById('submitBtn').style.display = 'inline-flex';
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('resetBtn').style.display = 'none';
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  startTimer();
+}
+
+// ─── INIT ───────────────────────────────────────────────────────
+document.getElementById('submitBtn').disabled = true;
+startTimer();
+</script>
+</body>
+</html>
